@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import '../storage/secure_storage.dart';
 
@@ -36,7 +38,7 @@ class ApiException implements Exception {
 /// Cliente HTTP único da app: injeta o JWT em todos os pedidos e faz o
 /// refresh-rotation automático (secção 21) quando a API responde 401.
 class ApiClient {
-  ApiClient(this._storage, {this.onSessionExpired}) {
+  ApiClient(this._storage, {this.onSessionExpired, this.limiteEnvio = const Duration(seconds: 150)}) {
     // O backend em produção corre no plano free do Render: adormece ao fim
     // de ~15 min sem pedidos e pode demorar dezenas de segundos a "acordar"
     // no primeiro pedido — um timeout curto dava falso "Sem ligação ao
@@ -63,15 +65,9 @@ class ApiClient {
           final pedido = error.requestOptions;
           if (error.response?.statusCode == 401 &&
               !_isAuthEndpoint(pedido.path) &&
-              pedido.extra[_kJaRepetido] != true) {
-            // Se outro pedido já renovou a sessão entretanto (este saiu com o
-            // JWT antigo), basta repetir com o novo — não renova outra vez.
-            final jwtAtual = await _storage.readJwt();
-            // Sem sessão guardada = outro pedido já concluiu que ela acabou
-            // (e já avisou a app) — não tenta renovar nem avisa outra vez.
-            if (jwtAtual == null) return handler.next(error);
-            final jwtUsado = (pedido.headers['Authorization'] as String?)?.replaceFirst('Bearer ', '');
-            final jwt = jwtAtual != jwtUsado ? jwtAtual : await _renovarJwt();
+              pedido.extra[_kJaRepetido] != true &&
+              pedido.extra[_kRepeteSozinho] != true) {
+            final jwt = await _jwtParaRepetir(pedido);
             if (jwt != null) {
               pedido.headers['Authorization'] = 'Bearer $jwt';
               pedido.extra[_kJaRepetido] = true;
@@ -91,10 +87,27 @@ class ApiClient {
   late final Dio _dio;
   final SecureStorage _storage;
   final void Function()? onSessionExpired;
+  final Duration limiteEnvio;
 
   // Marca um pedido já repetido depois de renovar — evita ciclo infinito se
   // o backend continuar a responder 401 mesmo com o JWT novo.
   static const _kJaRepetido = 'ps_ja_repetido_apos_refresh';
+
+  // Pedidos com ficheiros (FormData) só podem ser enviados uma vez — o
+  // interceptor não os pode repetir; uploadMultipart repete-os ele próprio,
+  // com um FormData novo.
+  static const _kRepeteSozinho = 'ps_repete_sozinho';
+
+  /// JWT com que repetir um pedido que levou 401, ou null se a sessão acabou.
+  /// Se outro pedido já renovou a sessão entretanto (este saiu com o JWT
+  /// antigo), basta repetir com o novo — não renova outra vez. Sem sessão
+  /// guardada = outro pedido já concluiu que ela acabou (e já avisou a app).
+  Future<String?> _jwtParaRepetir(RequestOptions pedido) async {
+    final jwtAtual = await _storage.readJwt();
+    if (jwtAtual == null) return null;
+    final jwtUsado = (pedido.headers['Authorization'] as String?)?.replaceFirst('Bearer ', '');
+    return jwtAtual != jwtUsado ? jwtAtual : await _renovarJwt();
+  }
 
   // Pedidos em paralelo com o JWT expirado recebem 401 todos ao mesmo tempo.
   // Antes cada um fazia o seu próprio refresh — e como o backend roda o
@@ -171,14 +184,43 @@ class ApiClient {
     Map<String, String> fields = const {},
     required T Function(dynamic data) parse,
   }) async {
-    try {
+    // Um FormData novo a cada tentativa (o anterior já foi consumido).
+    Future<Response<dynamic>> enviar() async {
       final formData = FormData.fromMap({
         ...fields,
         for (final entry in files.entries)
           entry.key: MultipartFile.fromBytes(entry.value, filename: '${entry.key}.jpg'),
       });
-      final response = await _dio.post<dynamic>(path, data: formData);
+      // Limite total (envio + resposta): o receiveTimeout só conta depois de
+      // o envio acabar, por isso uma rede que encrava a meio do envio das
+      // fotos deixava a app a carregar para sempre (bug real com o DUA,
+      // 2026-11-11).
+      final cancelar = CancelToken();
+      return _dio
+          .post<dynamic>(path, data: formData, cancelToken: cancelar, options: Options(extra: {_kRepeteSozinho: true}))
+          .timeout(limiteEnvio, onTimeout: () {
+        cancelar.cancel('tempo esgotado');
+        throw TimeoutException('envio', limiteEnvio);
+      });
+    }
+
+    try {
+      Response<dynamic> response;
+      try {
+        response = await enviar();
+      } on DioException catch (e) {
+        // Sessão expirou enquanto a pessoa tirava as fotos: renova e repete.
+        if (e.response?.statusCode != 401) rethrow;
+        final jwt = await _jwtParaRepetir(e.requestOptions);
+        if (jwt == null) rethrow;
+        response = await enviar();
+      }
       return parse(response.data);
+    } on TimeoutException {
+      throw ApiException(
+        'tempo_esgotado',
+        'O envio demorou demasiado. Verifica a ligação à internet e tenta de novo.',
+      );
     } on DioException catch (e) {
       throw ApiException.fromDioError(e);
     }

@@ -705,5 +705,6 @@
   "loginSlogan": "O seu stand, sempre em ordem.",
   "loginSloganSub": "Stock, vendas, documentos e clientes num só lugar — com a margem de cada carro à vista.",
   "standTokenKicker": "Primeiro acesso",
-  "standTokenTitulo": "Ligar ao seu stand"
+  "standTokenTitulo": "Ligar ao seu stand",
+  "erroTempoEsgotado": "O envio demorou demasiado. Verifica a ligação à internet e tenta de novo."
 }

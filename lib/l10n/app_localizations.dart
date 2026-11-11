@@ -3745,6 +3745,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ligar ao seu stand'**
   String get standTokenTitulo;
+
+  /// No description provided for @erroTempoEsgotado.
+  ///
+  /// In pt, this message translates to:
+  /// **'O envio demorou demasiado. Verifica a ligação à internet e tenta de novo.'**
+  String get erroTempoEsgotado;
 }
 
 class _AppLocalizationsDelegate

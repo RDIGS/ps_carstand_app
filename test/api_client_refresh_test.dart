@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -149,4 +150,42 @@ void main() {
     expect(backend.renovacoes, 0, reason: 'devia repetir com o JWT já renovado, não renovar outra vez');
     expect(storage.sessoesLimpas, 0);
   });
+
+  test('envio de fotos com a sessão expirada é repetido depois de renovar (DUA/CC)', () async {
+    final storage = _StorageFalso(jwt: 'jwt-expirado', refreshToken: 'refresh-0');
+    final backend = _BackendFalso(refreshAceite: 'refresh-0');
+    final api = ApiClient(storage);
+    api.raw.httpClientAdapter = backend;
+
+    final resultado = await api.uploadMultipart(
+      '/vehicles/from-dua',
+      files: {'foto_frente': [1, 2, 3], 'foto_verso': [4, 5, 6]},
+      parse: (d) => d['ok'] as String,
+    );
+    expect(resultado, '/vehicles/from-dua');
+    expect(backend.renovacoes, 1);
+  });
+
+  test('envio que encrava acaba com erro claro (nunca fica a carregar para sempre)', () async {
+    final storage = _StorageFalso(jwt: 'jwt-novo-0', refreshToken: 'refresh-0');
+    final api = ApiClient(storage, limiteEnvio: const Duration(milliseconds: 200));
+    api.raw.httpClientAdapter = _BackendPendurado();
+
+    final erro = await api
+        .uploadMultipart('/vehicles/from-dua', files: {'f': [1]}, parse: (d) => d)
+        .then<Object?>((_) => null, onError: (Object e) => e)
+        .timeout(const Duration(seconds: 5), onTimeout: () => 'ficou pendurado');
+    expect(erro, isA<ApiException>());
+    expect((erro as ApiException).error, 'tempo_esgotado');
+  });
+}
+
+/// Rede que nunca responde (ex.: dados móveis encravados a meio do envio).
+class _BackendPendurado implements HttpClientAdapter {
+  @override
+  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) =>
+      Completer<ResponseBody>().future;
+
+  @override
+  void close({bool force = false}) {}
 }

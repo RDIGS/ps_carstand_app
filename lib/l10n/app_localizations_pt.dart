@@ -2009,4 +2009,8 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get standTokenTitulo => 'Ligar ao seu stand';
+
+  @override
+  String get erroTempoEsgotado =>
+      'O envio demorou demasiado. Verifica a ligação à internet e tenta de novo.';
 }

@@ -58,7 +58,7 @@ class CapturaFatura {
 Future<CapturaFatura?> capturarEExtrairFatura(BuildContext context, FinanceRepository repo) async {
   final fonte = await escolherFonteImagem(context);
   if (fonte == null || !context.mounted) return null;
-  final ficheiro = await ImagePicker().pickImage(source: fonte, imageQuality: 90, maxWidth: 2000);
+  final ficheiro = await ImagePicker().pickImage(source: fonte, imageQuality: 85, maxWidth: 1600);
   if (ficheiro == null) return null;
   final bytes = await ficheiro.readAsBytes();
   if (!context.mounted) return CapturaFatura(bytes: bytes);

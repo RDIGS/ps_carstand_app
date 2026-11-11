@@ -669,5 +669,6 @@
   "loginSlogan": "Your dealership, always in order.",
   "loginSloganSub": "Stock, sales, documents and customers in one place — with every car's margin in sight.",
   "standTokenKicker": "First access",
-  "standTokenTitulo": "Connect to your dealership"
+  "standTokenTitulo": "Connect to your dealership",
+  "erroTempoEsgotado": "The upload took too long. Check your internet connection and try again."
 }

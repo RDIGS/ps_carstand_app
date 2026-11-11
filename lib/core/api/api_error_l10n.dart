@@ -67,6 +67,8 @@ extension ApiExceptionL10n on ApiException {
         return l10n.erroJaRespondido;
       case 'erro_rede':
         return l10n.erroRede;
+      case 'tempo_esgotado':
+        return l10n.erroTempoEsgotado;
       case 'erro_interno':
       case 'erro_desconhecido':
       default:

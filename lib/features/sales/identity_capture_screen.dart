@@ -47,7 +47,8 @@ class _IdentityCaptureScreenState extends State<IdentityCaptureScreen> {
   Future<void> _capturar({required bool isFrente}) async {
     final fonte = await escolherFonteImagem(context);
     if (fonte == null || !mounted) return;
-    final foto = await _picker.pickImage(source: fonte, imageQuality: 90, maxWidth: 2000);
+    // 1600 px chega para a leitura automática e o envio fica bem mais leve.
+    final foto = await _picker.pickImage(source: fonte, imageQuality: 85, maxWidth: 1600);
     if (foto == null) return;
     // XFile.readAsBytes() funciona em todas as plataformas, incluindo Web —
     // ao contrário de `File(foto.path)`, que não existe no browser.

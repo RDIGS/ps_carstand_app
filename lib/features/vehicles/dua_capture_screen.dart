@@ -43,7 +43,8 @@ class _DuaCaptureScreenState extends State<DuaCaptureScreen> {
   Future<void> _capturar({required bool isFrente}) async {
     final fonte = await escolherFonteImagem(context);
     if (fonte == null || !mounted) return;
-    final foto = await _picker.pickImage(source: fonte, imageQuality: 90, maxWidth: 2000);
+    // 1600 px chega para a leitura automática e o envio fica bem mais leve.
+    final foto = await _picker.pickImage(source: fonte, imageQuality: 85, maxWidth: 1600);
     if (foto == null) return;
     // XFile.readAsBytes() funciona em todas as plataformas, incluindo Web —
     // ao contrário de `File(foto.path)`, que não existe no browser.
@@ -101,6 +102,14 @@ class _DuaCaptureScreenState extends State<DuaCaptureScreen> {
       setState(() {
         _extraindo = false;
         _erro = e.localizado(context);
+      });
+    } catch (_) {
+      // Qualquer outro erro (ex.: resposta inesperada) também tem de parar o
+      // indicador e dizer alguma coisa — nunca ficar a carregar em silêncio.
+      if (!mounted) return;
+      setState(() {
+        _extraindo = false;
+        _erro = context.l10n.erroGenerico;
       });
     } finally {
       if (mounted && _extraindo) setState(() => _extraindo = false);

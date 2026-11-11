@@ -2002,4 +2002,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get standTokenTitulo => 'Connect to your dealership';
+
+  @override
+  String get erroTempoEsgotado =>
+      'The upload took too long. Check your internet connection and try again.';
 }
