@@ -2033,7 +2033,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get relatorioVeiculosDescricao =>
-      'Road tax (IUC) and inspection dates, road tax amount and total spent on each car (purchase price + expenses), in a CSV file that opens in Excel.';
+      'Road tax (IUC) and inspection dates, road tax amount and total spent on each car (purchase price + expenses), in a CSV file that opens in Excel. Sold cars are left out.';
 
   @override
   String get relatorioVeiculosGerar => 'Generate report';

@@ -715,7 +715,7 @@
   "specIuc": "IUC",
   "specInspecao": "Inspeção",
   "relatorioVeiculosTitulo": "Relatório de veículos",
-  "relatorioVeiculosDescricao": "Datas do IUC e da inspeção, valor do IUC e total gasto em cada carro (preço de compra + despesas), num ficheiro CSV que abre no Excel.",
+  "relatorioVeiculosDescricao": "Datas do IUC e da inspeção, valor do IUC e total gasto em cada carro (preço de compra + despesas), num ficheiro CSV que abre no Excel. Os carros vendidos não entram.",
   "relatorioVeiculosGerar": "Gerar relatório",
   "relatorioVeiculosAbrir": "Abrir no Excel (CSV)",
   "relatorioVeiculosTotalGasto": "Total gasto"

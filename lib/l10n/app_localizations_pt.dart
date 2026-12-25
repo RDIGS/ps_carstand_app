@@ -2040,7 +2040,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get relatorioVeiculosDescricao =>
-      'Datas do IUC e da inspeção, valor do IUC e total gasto em cada carro (preço de compra + despesas), num ficheiro CSV que abre no Excel.';
+      'Datas do IUC e da inspeção, valor do IUC e total gasto em cada carro (preço de compra + despesas), num ficheiro CSV que abre no Excel. Os carros vendidos não entram.';
 
   @override
   String get relatorioVeiculosGerar => 'Gerar relatório';

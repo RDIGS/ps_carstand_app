@@ -3803,7 +3803,7 @@ abstract class AppLocalizations {
   /// No description provided for @relatorioVeiculosDescricao.
   ///
   /// In pt, this message translates to:
-  /// **'Datas do IUC e da inspeção, valor do IUC e total gasto em cada carro (preço de compra + despesas), num ficheiro CSV que abre no Excel.'**
+  /// **'Datas do IUC e da inspeção, valor do IUC e total gasto em cada carro (preço de compra + despesas), num ficheiro CSV que abre no Excel. Os carros vendidos não entram.'**
   String get relatorioVeiculosDescricao;
 
   /// No description provided for @relatorioVeiculosGerar.
