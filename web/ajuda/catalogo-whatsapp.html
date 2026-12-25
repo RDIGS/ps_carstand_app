@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo no WhatsApp · PS CarStand</title>
+<meta name="description" content="Guia passo a passo para ligar o catálogo de viaturas da PS CarStand ao WhatsApp Business.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+/* Letras servidas pelo próprio site (as mesmas do site dos stands), nunca pela Google. */
+@font-face { font-family: "Playfair Display"; font-weight: 500; font-display: swap; src: url(/_fontes/PlayfairDisplay-Medium.woff2) format("woff2"); }
+@font-face { font-family: Manrope; font-weight: 400; font-display: swap; src: url(/_fontes/Manrope-Regular.woff2) format("woff2"); }
+@font-face { font-family: Manrope; font-weight: 600; font-display: swap; src: url(/_fontes/Manrope-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: Manrope; font-weight: 700; font-display: swap; src: url(/_fontes/Manrope-Bold.woff2) format("woff2"); }
+/* Layout: uma coluna de leitura (~680px), passos numerados com um fio vertical a ligá-los; caixas só para o gerador do link e os avisos. Cores do tema "editorial" da app PS CarStand. */
+:root {
+  --bg: #f6f5f0;
+  --surface: #ffffff;
+  --fg: #1d2420;
+  --muted: #5d6862;
+  --line: #dcdfd8;
+  --accent: #1f4d3a;
+  --accent-soft: #e4eee8;
+  --gold: #9a7630;
+  --warn-bg: #fbf3e2;
+  --warn-fg: #6b4e12;
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121614; --surface: #1a201d; --fg: #e8ece9; --muted: #9eaaa3; --line: #2c3531;
+    --accent: #7fc4a2; --accent-soft: #1f3129; --gold: #d2ad62; --warn-bg: #2b2414; --warn-fg: #e7c98a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121614; --surface: #1a201d; --fg: #e8ece9; --muted: #9eaaa3; --line: #2c3531;
+  --accent: #7fc4a2; --accent-soft: #1f3129; --gold: #d2ad62; --warn-bg: #2b2414; --warn-fg: #e7c98a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg); color: var(--fg);
+  font: 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 680px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 44px; }
+h1, h2 { font-family: var(--display); font-weight: 500; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 6vw, 2.75rem); }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.05rem; margin: 0; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 60ch; }
+header { display: grid; gap: 14px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: .92rem; }
+.facts span::before { content: "·"; margin-right: 8px; color: var(--line); }
+.facts span:first-child::before { content: none; }
+section { display: grid; gap: 16px; }
+ul.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+ul.check li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+ul.check li::before { content: ""; width: 16px; height: 16px; margin-top: 5px; border: 2px solid var(--accent); border-radius: 4px; }
+b, strong { font-weight: 700; }
+.path { font-weight: 600; color: var(--accent); }
+code, .url { font-family: var(--mono); font-size: .9em; background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+
+/* Gerador do link */
+.builder { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 14px; }
+.builder label { font-weight: 600; }
+.field { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.field span { padding: 10px 0 10px 12px; color: var(--muted); font-family: var(--mono); font-size: .85rem; white-space: nowrap; align-self: center; }
+.field input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: 600 .95rem var(--mono); padding: 10px 12px 10px 2px; }
+.field input:focus { outline: none; }
+.field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.result { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.result output { flex: 1 1 280px; min-width: 0; font-family: var(--mono); font-size: .88rem; overflow-wrap: anywhere; padding: 10px 12px; background: var(--accent-soft); border-radius: 8px; }
+button { font: 600 .95rem var(--body); border: 0; border-radius: 8px; padding: 10px 18px; background: var(--accent); color: var(--bg); cursor: pointer; }
+a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
+a.btn-sec { display: inline-block; padding: 9px 16px; border: 1px solid var(--accent); border-radius: 8px; text-decoration: none; font-size: .95rem; }
+a.go { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; background: var(--accent-soft); text-decoration: none; justify-self: start; }
+a.go::after { content: "↗"; font-weight: 400; }
+.links { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.links a { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); font-weight: 400; }
+.links a b { color: var(--accent); }
+.links a small { grid-column: 1; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.links a::after { content: "↗"; grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.hint { font-size: .88rem; color: var(--muted); }
+
+/* Passos */
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: passo; display: grid; }
+ol.steps > li { counter-increment: passo; display: grid; grid-template-columns: 40px 1fr; gap: 0 16px; position: relative; padding-bottom: 30px; }
+ol.steps > li::before {
+  content: counter(passo); width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 .95rem var(--body);
+  background: var(--accent); color: var(--bg); position: relative; z-index: 1;
+}
+ol.steps > li::after { content: ""; position: absolute; left: 16px; top: 36px; bottom: 2px; width: 2px; background: var(--line); }
+ol.steps > li:last-child::after { content: none; }
+ol.steps > li:last-child { padding-bottom: 0; }
+.step { display: grid; gap: 8px; min-width: 0; padding-top: 4px; }
+.where { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.step ol, .step ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.note { background: var(--warn-bg); color: var(--warn-fg); border-radius: 8px; padding: 10px 14px; font-size: .93rem; }
+
+/* Problemas comuns */
+dl.faq { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+dl.faq div { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+dl.faq dt { font-weight: 700; }
+dl.faq dd { margin: 0; color: var(--muted); }
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 18px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<main>
+  <header>
+    <p class="eyebrow">PS CarStand · Guia para stands</p>
+    <h1>Os teus carros no catálogo do WhatsApp</h1>
+    <p class="lead">Ligas uma vez o catálogo da tua conta PS CarStand ao WhatsApp Business. A partir daí, os carros disponíveis aparecem e desaparecem sozinhos do separador «Catálogo» do teu perfil.</p>
+    <div class="facts"><span>Cerca de 15 minutos</span><span>Computador + telemóvel</span><span>Gratuito</span></div>
+  </header>
+
+  <section>
+    <h2>Antes de começar</h2>
+    <ul class="check">
+      <li><span>O <b>site do stand está ligado</b> na app PS CarStand: menu da conta → <span class="path">Definições do stand</span> → «Site ativo», com um endereço escolhido.</span></li>
+      <li><span>Usas a app <b>WhatsApp Business</b> (o ícone tem um «B»), não o WhatsApp normal. Se ainda não a tens: <a href="https://business.whatsapp.com/" target="_blank" rel="noopener">business.whatsapp.com</a>.</span></li>
+      <li><span>O stand tem uma <b>página de Facebook</b> e tu és administrador dela. Se ainda não tem: <a href="https://www.facebook.com/pages/create" target="_blank" rel="noopener">criar uma página de Facebook</a>.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="links-titulo">
+    <h2 id="links-titulo">Links oficiais que vais usar</h2>
+    <div class="links">
+      <a href="https://business.facebook.com/latest/settings/product_catalogs" target="_blank" rel="noopener"><b>Catálogos nas definições do negócio (Meta)</b><small>business.facebook.com/latest/settings/product_catalogs · passos 2 a 5</small></a>
+      <a href="https://business.facebook.com/commerce" target="_blank" rel="noopener"><b>Gestor de Comércio (Meta)</b><small>business.facebook.com/commerce · passo 6</small></a>
+      <a href="https://business.facebook.com/latest/settings/business_users" target="_blank" rel="noopener"><b>Pessoas e permissões (Meta)</b><small>business.facebook.com/latest/settings/business_users · se aparecer «Não tens permissão»</small></a>
+      <a href="https://business.whatsapp.com/" target="_blank" rel="noopener"><b>WhatsApp Business</b><small>business.whatsapp.com · descarregar a app</small></a>
+    </div>
+    <p class="hint">Entra sempre com a conta de Facebook que administra a página do stand.</p>
+  </section>
+
+  <section aria-labelledby="link-titulo">
+    <h2 id="link-titulo">O teu link do catálogo</h2>
+    <div class="builder">
+      <label for="slug">Endereço do site do teu stand</label>
+      <div class="field">
+        <span>ps-carstand-app.onrender.com/</span>
+        <input id="slug" autocomplete="off" spellcheck="false" placeholder="o-teu-stand" value="o-teu-stand">
+      </div>
+      <div class="result">
+        <output id="link" for="slug"></output>
+        <button type="button" id="copiar">Copiar link</button>
+        <a class="btn-sec" id="abrir" href="#" target="_blank" rel="noopener">Testar o link</a>
+      </div>
+      <p class="hint" id="estado">O endereço é o que aparece nas Definições do stand, na app. Vais colar este link no passo 5.</p>
+      <p class="hint">«Testar o link» abre o ficheiro: deves ver uma linha por cada carro disponível. Se aparecer «Página não encontrada», o site do stand está desligado ou o endereço está mal escrito.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Passo a passo</h2>
+    <ol class="steps">
+      <li>
+        <div class="step">
+          <p class="where">No telemóvel</p>
+          <h3>Liga a página de Facebook ao WhatsApp</h3>
+          <p>No WhatsApp Business: <span class="path">Definições → Facebook e Instagram → Facebook → Continuar</span>. Entra com a conta que gere a página e escolhe a página do stand.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <p class="where">No computador</p>
+          <h3>Abre as definições do negócio na Meta</h3>
+          <p>Abre a página dos catálogos com a mesma conta de Facebook. No topo deve aparecer o portefólio com o nome do teu stand.</p>
+          <a class="go" href="https://business.facebook.com/latest/settings/product_catalogs" target="_blank" rel="noopener">Abrir Catálogos na Meta</a>
+          <p>Se o link abrir outra página, vai pelo menu da esquerda: <span class="path">Fontes de dados → Catálogos</span>.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Cria um catálogo novo</h3>
+          <ol>
+            <li>Carrega em <span class="path">+ Adicionar → Criar um novo catálogo</span>.</li>
+            <li>Se a Meta perguntar se tens a certeza, carrega em <b>Continuar</b>.</li>
+          </ol>
+          <p class="note">Não uses o «WhatsApp Product Catalog» que já lá está: é gerido pela app e não aceita o link. «Pedir acesso a um catálogo» também não é o caminho.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Configura o catálogo</h3>
+          <ul>
+            <li>Tipo: <b>Produtos online</b>.</li>
+            <li>«Associar a uma plataforma parceira»: <b>desligado</b>.</li>
+            <li>Portefólio: o do teu stand. Nome: por exemplo <b>Veículos</b>.</li>
+            <li>«Dar acesso às pessoas»: ligado. Ignora «Associar dados».</li>
+          </ul>
+          <p>Carrega em <b>Seguinte</b> e escolhe <b>Carregar um ficheiro de dados</b> → <b>Seguinte</b>.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Cola o teu link</h3>
+          <ul>
+            <li>Plataforma do feed: <b>Gestor de Comércio</b>.</li>
+            <li>Escolhe <b>Usar um URL ou Google Sheets</b> e cola o link copiado acima.</li>
+            <li>Nome de utilizador e palavra-passe: <b>deixa vazio</b>.</li>
+            <li>Frequência: <b>de hora a hora</b>. Moeda: <b>EUR</b>. Confirma.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Confirma que os carros entraram</h3>
+          <a class="go" href="https://business.facebook.com/commerce" target="_blank" rel="noopener">Abrir o Gestor de Comércio</a>
+          <p>Escolhe o catálogo <b>Veículos</b> no topo. Em <span class="path">Catálogo → Fontes de dados</span> vês quantos carros foram carregados e confirmas que o feed está a <b>substituir</b> os produtos (assim os vendidos saem). Em <span class="path">Catálogo → Produtos</span> aparece cada carro com foto e preço.</p>
+          <p>Os avisos «Associar dados» e «pelo menos 5 produtos» são para anúncios e podes ignorá-los.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <p class="where">No telemóvel</p>
+          <h3>Mostra o catálogo no WhatsApp</h3>
+          <p>No WhatsApp Business, abre o <b>Catálogo</b> (usa a lupa nas Definições e escreve «catálogo» se não o encontrares) → <span class="path">⋮ → Definições do catálogo → Ligar catálogo</span> → escolhe <b>Veículos</b> → <b>Confirmar</b>.</p>
+          <p class="note">Os produtos que tinhas postos à mão no catálogo da app ficam arquivados. A partir daqui, o catálogo segue o stock da PS CarStand.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>O que acontece depois</h2>
+    <p>A Meta revê os produtos, o que pode levar até 24 horas. Depois, de hora a hora, volta a ler o teu link:</p>
+    <ul class="check">
+      <li><span>Um carro que marques como <b>Disponível</b>, com preço e pelo menos uma foto, entra no catálogo.</span></li>
+      <li><span>Um carro <b>vendido ou reservado</b> sai do catálogo.</span></li>
+      <li><span>Mudanças de preço, fotos ou quilómetros passam para o WhatsApp sozinhas.</span></li>
+    </ul>
+    <p class="hint">No catálogo só aparecem dados públicos: marca, modelo, versão, ano, quilómetros, combustível, potência, cor, preço e fotos. Matrícula, chassis e preço de compra nunca saem da app.</p>
+  </section>
+
+  <section>
+    <h2>Se algo não correr bem</h2>
+    <dl class="faq">
+      <div><dt>«Não tens permissão para executar esta ação»</dt><dd>Cria o catálogo pelo caminho do passo 2 (Definições do negócio), não pelo botão + do Gestor de Comércio. Confirma em <a href="https://business.facebook.com/latest/settings/business_users" target="_blank" rel="noopener">Utilizadores → Pessoas</a> que tens «Acesso total».</dd></div>
+      <div><dt>Um carro não aparece no catálogo</dt><dd>Confirma na app que está Disponível, tem preço de venda e tem pelo menos uma foto na galeria.</dd></div>
+      <div><dt>O link dá «Página não encontrada»</dt><dd>O site do stand está desligado ou o endereço está mal escrito. Vê as Definições do stand na app.</dd></div>
+      <div><dt>Não encontro «Ligar catálogo» no WhatsApp</dt><dd>Atualiza o WhatsApp Business e confirma o passo 1. Se continuar sem aparecer, envia-nos um print do ecrã do Catálogo.</dd></div>
+      <div><dt>A Meta rejeitou um carro</dt><dd>Abre o carro em <span class="path">Catálogo → Produtos</span>, copia o motivo e envia-o ao suporte PS CarStand.</dd></div>
+    </dl>
+  </section>
+
+  <footer>PS CarStand · Dúvidas: contacta o suporte PS CarStand com um print do ecrã onde estás.</footer>
+</main>
+
+<script>
+(function () {
+  var base = 'https://ps-carstand-app.onrender.com/';
+  // Link por cliente: .../catalogo-whatsapp.html#endereco-do-stand já vem preenchido.
+  var doHash = decodeURIComponent((location.hash || '').slice(1));
+  if (doHash) document.getElementById('slug').value = doHash;
+  var input = document.getElementById('slug');
+  var out = document.getElementById('link');
+  var btn = document.getElementById('copiar');
+  var abrir = document.getElementById('abrir');
+  var estado = document.getElementById('estado');
+  var dica = estado.textContent;
+  function limpar(v) {
+    v = v.trim().toLowerCase();
+    v = v.replace(/^https?:\/\//, '').replace(/^ps-carstand-app\.onrender\.com\//, '');
+    v = v.split(/[\/?#]/)[0];
+    return v.replace(/[^a-z0-9-]/g, '');
+  }
+  function atualizar() {
+    var s = limpar(input.value) || 'o-teu-stand';
+    out.textContent = base + s + '/catalogo.csv';
+    abrir.href = out.textContent;
+  }
+  input.addEventListener('input', atualizar);
+  input.addEventListener('focus', function () { if (input.value === 'o-teu-stand') input.select(); });
+  btn.addEventListener('click', function () {
+    var texto = out.textContent;
+    function selecionar() {
+      var r = document.createRange(); r.selectNodeContents(out);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      estado.textContent = 'Link selecionado: carrega em Ctrl+C (ou mantém o dedo e escolhe Copiar).';
+    }
+    try {
+      navigator.clipboard.writeText(texto).then(function () {
+        btn.textContent = 'Copiado';
+        estado.textContent = 'Link copiado. Vais colá-lo no passo 5.';
+        setTimeout(function () { btn.textContent = 'Copiar link'; estado.textContent = dica; }, 2500);
+      }, selecionar);
+    } catch (e) { selecionar(); }
+  });
+  atualizar();
+})();
+</script>
+
+</body>
+</html>
