@@ -2047,4 +2047,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get relatorioVeiculosAbrir => 'Abrir no Excel (CSV)';
+
+  @override
+  String get relatorioVeiculosTotalGasto => 'Total gasto';
 }

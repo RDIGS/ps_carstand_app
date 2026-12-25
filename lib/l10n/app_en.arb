@@ -681,5 +681,6 @@
   "relatorioVeiculosTitulo": "Vehicle report",
   "relatorioVeiculosDescricao": "Road tax (IUC) and inspection dates, road tax amount and total spent on each car (purchase price + expenses), in a CSV file that opens in Excel.",
   "relatorioVeiculosGerar": "Generate report",
-  "relatorioVeiculosAbrir": "Open in Excel (CSV)"
+  "relatorioVeiculosAbrir": "Open in Excel (CSV)",
+  "relatorioVeiculosTotalGasto": "Total spent"
 }

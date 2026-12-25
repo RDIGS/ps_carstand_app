@@ -3817,6 +3817,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Abrir no Excel (CSV)'**
   String get relatorioVeiculosAbrir;
+
+  /// No description provided for @relatorioVeiculosTotalGasto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Total gasto'**
+  String get relatorioVeiculosTotalGasto;
 }
 
 class _AppLocalizationsDelegate
