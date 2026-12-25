@@ -31,6 +31,9 @@ class VehicleDetail {
     this.paisOrigemAnterior,
     this.dataPrimeiraMatriculaOriginal,
     this.possivelImportado = false,
+    this.iucData,
+    this.iucValor,
+    this.inspecaoData,
   });
 
   factory VehicleDetail.fromJson(Map<String, dynamic> json) => VehicleDetail(
@@ -63,6 +66,9 @@ class VehicleDetail {
         paisOrigemAnterior: json['pais_origem_anterior'] as String?,
         dataPrimeiraMatriculaOriginal: json['data_primeira_matricula_original'] as String?,
         criadoEm: DateTime.parse(json['criado_em'] as String),
+        iucData: json['iuc_data'] as String?,
+        iucValor: parseDecimal(json['iuc_valor']),
+        inspecaoData: json['inspecao_data'] as String?,
       );
 
   final String id;
@@ -97,6 +103,11 @@ class VehicleDetail {
   final String? matriculaAnterior;
   final String? paisOrigemAnterior;
   final String? dataPrimeiraMatriculaOriginal;
+
+  /// IUC e inspeção (ISO AAAA-MM-DD) — preenchidos à mão pelo owner.
+  final String? iucData;
+  final double? iucValor;
+  final String? inspecaoData;
 
   /// Idade real do veículo (secção 12.0, revista 2026-07-17): campo B para
   /// nacionais, data original do Z.3 para importados — nunca o campo I.

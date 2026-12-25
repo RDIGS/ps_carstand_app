@@ -670,5 +670,16 @@
   "loginSloganSub": "Stock, sales, documents and customers in one place — with every car's margin in sight.",
   "standTokenKicker": "First access",
   "standTokenTitulo": "Connect to your dealership",
-  "erroTempoEsgotado": "The upload took too long. Check your internet connection and try again."
+  "erroTempoEsgotado": "The upload took too long. Check your internet connection and try again.",
+  "secaoIucInspecao": "Road tax and inspection",
+  "campoIucData": "Road tax (IUC) date",
+  "campoIucValor": "Road tax (IUC) amount (€)",
+  "campoInspecaoData": "Inspection date",
+  "limparData": "Clear date",
+  "specIuc": "Road tax (IUC)",
+  "specInspecao": "Inspection",
+  "relatorioVeiculosTitulo": "Vehicle report",
+  "relatorioVeiculosDescricao": "Road tax (IUC) and inspection dates, road tax amount and total spent on each car (purchase price + expenses), in a CSV file that opens in Excel.",
+  "relatorioVeiculosGerar": "Generate report",
+  "relatorioVeiculosAbrir": "Open in Excel (CSV)"
 }

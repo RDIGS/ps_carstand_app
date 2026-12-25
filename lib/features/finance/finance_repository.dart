@@ -245,4 +245,13 @@ class FinanceRepository {
       parse: (data) => FinanceStatement.fromJson(data as Map<String, dynamic>),
     );
   }
+
+  /// Relatório de veículos (IUC, inspeção, total gasto) — devolve o link do CSV.
+  Future<String> relatorioVeiculos() {
+    return _api.request(
+      'GET',
+      '/finance/relatorio-veiculos',
+      parse: (data) => (data as Map<String, dynamic>)['csvUrl'] as String,
+    );
+  }
 }

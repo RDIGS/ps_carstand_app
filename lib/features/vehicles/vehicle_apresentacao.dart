@@ -207,6 +207,15 @@ class VehicleFichaTecnica extends StatelessWidget {
       if (vehicle.pesoTara != null) (l10n.specTara, '${vehicle.pesoTara} kg'),
       if (vehicle.pesoBruto != null) (l10n.specPesoBruto, '${vehicle.pesoBruto} kg'),
       if (vehicle.chassis != null) (l10n.specChassis, vehicle.chassis!),
+      if (vehicle.iucData != null || vehicle.iucValor != null)
+        (
+          l10n.specIuc,
+          [
+            if (vehicle.iucData != null) _data(vehicle.iucData!),
+            if (vehicle.iucValor != null) '${vehicle.iucValor!.toStringAsFixed(2).replaceAll('.', ',')} €',
+          ].join('  ·  '),
+        ),
+      if (vehicle.inspecaoData != null) (l10n.specInspecao, _data(vehicle.inspecaoData!)),
     ];
 
     Widget linha((String, String) l) => Container(

@@ -101,11 +101,18 @@ class VehiclesRepository {
     String? dataPrimeiraMatricula,
     int? numLugares,
     bool? importado,
+    // Só o owner as edita. Com `iucInspecao: true` as 3 chaves vão sempre,
+    // mesmo a null — é assim que um campo limpo chega ao servidor como vazio.
+    bool iucInspecao = false,
+    String? iucData,
+    double? iucValor,
+    String? inspecaoData,
   }) {
     return _api.request(
       'PATCH',
       '/vehicles/$vehicleId',
       data: {
+        if (iucInspecao) ...{'iucData': iucData, 'iucValor': iucValor, 'inspecaoData': inspecaoData},
         if (versao != null) 'versao': versao,
         if (cor != null) 'cor': cor,
         if (kms != null) 'kms': kms,

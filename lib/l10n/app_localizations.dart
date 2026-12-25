@@ -3751,6 +3751,72 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'O envio demorou demasiado. Verifica a ligação à internet e tenta de novo.'**
   String get erroTempoEsgotado;
+
+  /// No description provided for @secaoIucInspecao.
+  ///
+  /// In pt, this message translates to:
+  /// **'IUC e inspeção'**
+  String get secaoIucInspecao;
+
+  /// No description provided for @campoIucData.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data do IUC'**
+  String get campoIucData;
+
+  /// No description provided for @campoIucValor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor do IUC (€)'**
+  String get campoIucValor;
+
+  /// No description provided for @campoInspecaoData.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data da inspeção'**
+  String get campoInspecaoData;
+
+  /// No description provided for @limparData.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar data'**
+  String get limparData;
+
+  /// No description provided for @specIuc.
+  ///
+  /// In pt, this message translates to:
+  /// **'IUC'**
+  String get specIuc;
+
+  /// No description provided for @specInspecao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Inspeção'**
+  String get specInspecao;
+
+  /// No description provided for @relatorioVeiculosTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Relatório de veículos'**
+  String get relatorioVeiculosTitulo;
+
+  /// No description provided for @relatorioVeiculosDescricao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Datas do IUC e da inspeção, valor do IUC e total gasto em cada carro (preço de compra + despesas), num ficheiro CSV que abre no Excel.'**
+  String get relatorioVeiculosDescricao;
+
+  /// No description provided for @relatorioVeiculosGerar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerar relatório'**
+  String get relatorioVeiculosGerar;
+
+  /// No description provided for @relatorioVeiculosAbrir.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir no Excel (CSV)'**
+  String get relatorioVeiculosAbrir;
 }
 
 class _AppLocalizationsDelegate

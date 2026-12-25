@@ -2013,4 +2013,38 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get erroTempoEsgotado =>
       'O envio demorou demasiado. Verifica a ligação à internet e tenta de novo.';
+
+  @override
+  String get secaoIucInspecao => 'IUC e inspeção';
+
+  @override
+  String get campoIucData => 'Data do IUC';
+
+  @override
+  String get campoIucValor => 'Valor do IUC (€)';
+
+  @override
+  String get campoInspecaoData => 'Data da inspeção';
+
+  @override
+  String get limparData => 'Limpar data';
+
+  @override
+  String get specIuc => 'IUC';
+
+  @override
+  String get specInspecao => 'Inspeção';
+
+  @override
+  String get relatorioVeiculosTitulo => 'Relatório de veículos';
+
+  @override
+  String get relatorioVeiculosDescricao =>
+      'Datas do IUC e da inspeção, valor do IUC e total gasto em cada carro (preço de compra + despesas), num ficheiro CSV que abre no Excel.';
+
+  @override
+  String get relatorioVeiculosGerar => 'Gerar relatório';
+
+  @override
+  String get relatorioVeiculosAbrir => 'Abrir no Excel (CSV)';
 }

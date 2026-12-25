@@ -2006,4 +2006,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get erroTempoEsgotado =>
       'The upload took too long. Check your internet connection and try again.';
+
+  @override
+  String get secaoIucInspecao => 'Road tax and inspection';
+
+  @override
+  String get campoIucData => 'Road tax (IUC) date';
+
+  @override
+  String get campoIucValor => 'Road tax (IUC) amount (€)';
+
+  @override
+  String get campoInspecaoData => 'Inspection date';
+
+  @override
+  String get limparData => 'Clear date';
+
+  @override
+  String get specIuc => 'Road tax (IUC)';
+
+  @override
+  String get specInspecao => 'Inspection';
+
+  @override
+  String get relatorioVeiculosTitulo => 'Vehicle report';
+
+  @override
+  String get relatorioVeiculosDescricao =>
+      'Road tax (IUC) and inspection dates, road tax amount and total spent on each car (purchase price + expenses), in a CSV file that opens in Excel.';
+
+  @override
+  String get relatorioVeiculosGerar => 'Generate report';
+
+  @override
+  String get relatorioVeiculosAbrir => 'Open in Excel (CSV)';
 }
